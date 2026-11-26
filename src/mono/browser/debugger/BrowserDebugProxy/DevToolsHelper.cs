@@ -439,7 +439,7 @@ namespace Microsoft.WebAssembly.Diagnostics
         public bool IsResumedAfterBp { get; set; }
         public int ThreadId { get; set; }
         public int Id { get; set; }
-        public ExecutionContext ParentContext { get; private set; }
+        public ExecutionContext ParentContext { get; internal set; }
 
         public List<int> FrameworkScriptList { get; init; }
         public SessionId SessionId { get; private set; }
@@ -547,6 +547,7 @@ namespace Microsoft.WebAssembly.Diagnostics
         {
             if (TryGetAndAddContext(sessionId, newContext, out ExecutionContext previousContext))
             {
+                newContext.ParentContext = previousContext.ParentContext;
                 foreach (KeyValuePair<string, BreakpointRequest> kvp in previousContext.BreakpointRequests)
                 {
                     newContext.BreakpointRequests[kvp.Key] = kvp.Value.Clone();
